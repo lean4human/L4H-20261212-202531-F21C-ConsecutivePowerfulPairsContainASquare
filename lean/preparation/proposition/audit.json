@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One satisfies the condition because it has no prime divisor. Zero satisfies the local divisibility condition and is excluded by the separate positive-domain clause.",
+      "clause": "powerful-definition",
+      "conclusion": "For every qualifying prime the required divisor is the prime squared.",
+      "definitions": "A prime that divides the candidate must have its square divide the candidate. For positive integers this means that every prime factorization exponent is at least two.",
+      "dependencies": "Mathlib supplies natural primality and divisibility. The local definition spells out the test directly.",
+      "hypotheses": "The divisibility implication applies after establishing both primality and divisibility by the prime. The pair hypotheses supply positive arguments for the local predicate.",
+      "nonvacuity": "Eight satisfies the condition because two squared divides it. Two fails because two divides it and four does not.",
+      "quantifiers": "For each candidate integer the condition ranges over every natural prime.",
+      "scope_and_credit": "The definition is the squarefull condition in Walker’s introduction and the B₂ condition in Erdős and Graham’s equation (3). https://www.fq.math.ca/Scanned/14-2/walker.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input zero is excluded. The input one is included in the domain but fails the second powerful hypothesis.",
+      "clause": "positive-integer-domain",
+      "conclusion": "The disjunction is required for each positive input that satisfies both powerful hypotheses.",
+      "definitions": "The type of the smaller member is the natural numbers. The inequality requires that member to be strictly positive.",
+      "dependencies": "The binder and strict order are on natural numbers.",
+      "hypotheses": "The explicit positive hypothesis excludes zero and ensures the successor is also positive.",
+      "nonvacuity": "The input eight is strictly positive and gives a pair satisfying both divisibility hypotheses.",
+      "quantifiers": "The claim universally quantifies over the smaller member of the pair.",
+      "scope_and_credit": "The frozen English and Chinese statements use positive integers. The fixed upstream declaration also explicitly requires positive n. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/365.lean#L77-L82",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The powerful numbers 25 and 27 are successive in increasing order. Their difference is two, so they fall outside this question.",
+      "clause": "consecutive-powerful-integers",
+      "conclusion": "The square condition is tested on those same two values.",
+      "definitions": "The successor expression makes the difference between the two integer values exactly one.",
+      "dependencies": "Natural-number addition defines the successor.",
+      "hypotheses": "The same powerful predicate must hold separately for the smaller member and its successor.",
+      "nonvacuity": "Eight and nine differ by one, and their prime factorizations have exponents three and two.",
+      "quantifiers": "Each positive input determines exactly one larger member, its successor.",
+      "scope_and_credit": "The exact unit gap is explicit in equation (3) and in the first paragraph of Erdős Problems 365. The Pell example on page 68 proves that some such pairs exist. https://www.erdosproblems.com/365",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nine provides the square witness in the pair eight and nine. The gap between distinct positive squares is at least three.",
+      "clause": "square-disjunction",
+      "conclusion": "The disjunction expresses at least one perfect square. One eligible pair with two nonsquare terms refutes the universal claim.",
+      "definitions": "On natural numbers IsSquare means equality to a natural number multiplied by itself. Positive integer squares admit such a witness even when the original root is given as a signed integer.",
+      "dependencies": "Mathlib defines IsSquare using a multiplication witness. The fixed upstream negation uses the corresponding prime-factor condition on positive naturals.",
+      "hypotheses": "Both terms must be powerful before the target asks for a square. Either term may supply the square.",
+      "nonvacuity": "Golomb’s pair has factorizations 23 cubed and two cubed times three squared times thirteen squared. Every prime exponent is at least two, and each term has an odd exponent. The two values differ by one and lie strictly between the squares of 110 and 111.",
+      "quantifiers": "For each eligible pair an existential square-root witness in either disjunct suffices.",
+      "scope_and_credit": "Aktaş and Murty reproduce Golomb’s counterexample on printed page 251. Walker’s Theorem 3.5 and example on page 116 give infinitely many counterexamples. The fixed upstream declaration erdos_365.parts.i records the formal negation of this universal branch. https://www.fq.math.ca/Scanned/14-2/walker.pdf#page=6",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a46917af133987c5882c0c75d98375b586f8ef66dffb3814de105aaddc612b0b",
+  "repository": "lean4human/L4H-20261212-202531-F21C-ConsecutivePowerfulPairsContainASquare",
+  "reviewer_operation": "site-review-xNSgjxB_84NI1CrWLBbFNtYRZ7n2CMJ3EIOblmnwPCg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (3) on printed page 68 requires the powerful condition for both n and n plus one. The book asks whether all, or all but finitely many, of those pairs arise from Pell equations. The first paragraph of Erdős Problems 365 states the universal branch explicitly as a square question. If a pair has a square member, the other member has a nonsquare squarefree part, which gives a Pell equation with right-hand side plus or minus one. A Pell representation of this form supplies a square member. Both frozen translations and the Lean proposition cover every clause of the universal branch. The finite-exception and counting questions are separate. Golomb’s pair refutes the universal branch. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=64",
+  "source_digest": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3",
+  "target_id": "proposition"
+}

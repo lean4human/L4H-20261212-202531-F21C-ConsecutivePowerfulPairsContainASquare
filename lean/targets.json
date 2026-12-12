@@ -32,8 +32,8 @@
         "locator": "Erdős and Graham, 1980, printed page 68, the universal alternative in the question following equation (3). Erdős Problems, Problem 365, first paragraph.",
         "path": "README.md",
         "prior_credit": "Solomon W. Golomb gave the counterexample 12167 and 12168 in 1970. David T. Walker constructed an infinite family in 1976. The Formal Conjectures authors formalized the disproof using Golomb’s pair.",
-        "revision": "07a2ae91acb5cdbb23c989d30e2d94b9d33bd058",
-        "sha256": "54a10985c8d5c6782b3c694f033415028d2d0087c5269011e4054f869588310e"
+        "revision": "45640978f2d9fd3f73d843849898ed355e656452",
+        "sha256": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3"
       },
       "state": "preparing",
       "target_digest": "238f1ef3ae5c5b73306382b4a5cb779915f3e3a72fff31814f227e640c209063"

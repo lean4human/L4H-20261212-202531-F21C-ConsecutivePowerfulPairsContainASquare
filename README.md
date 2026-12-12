@@ -1,3 +1,19 @@
+# Must a consecutive pair of powerful numbers contain a square?
+
+## Original statement
+
+Let $n$ be a positive integer such that both $n$ and $n+1$ are powerful. Must at least one of $n$ and $n+1$ be a perfect square?
+
+## Source or original work
+
+Paul Erdős and Ronald L. Graham, Old and new problems and results in combinatorial number theory (1980), page 68, question following equation (3). Erdős Problems 365, first paragraph.
+
+## Definitions and assumptions
+
+A powerful number (also called squarefull) is a positive integer $m$ such that $p^2\mid m$ for every prime $p$ dividing $m$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)

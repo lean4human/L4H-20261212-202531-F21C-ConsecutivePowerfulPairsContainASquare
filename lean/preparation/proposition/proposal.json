@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$p^2\\mid m$ for every prime $p$ dividing $m$",
+      "id": "powerful-definition",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ∣ m → p ^ 2 ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a positive integer",
+      "id": "positive-integer-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设正整数 $n$ 与 $n+1$ 都是强幂数。",
+      "id": "consecutive-powerful-integers",
+      "lean_fragment": "∀ n : ℕ, 0 < n → powerful n → powerful (n + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must at least one of $n$ and $n+1$ be a perfect square?",
+      "id": "square-disjunction",
+      "lean_fragment": "IsSquare n ∨ IsSquare (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45640978f2d9fd3f73d843849898ed355e656452",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the first question of Erdős Problem 365 as a claim about every positive integer and its successor. A single pair of powerful nonsquares one unit apart refutes the claim.",
+      "credit": "Erdős and Graham record the Pell question in their 1980 book. Solomon W. Golomb found a pair in which neither term is a square. David T. Walker constructed infinitely many such pairs. The Formal Conjectures authors formalized the disproof using Golomb’s pair.",
+      "motivation": "Pell equations produce infinitely many pairs of powerful integers one unit apart with a square in the pair. The question asks whether every pair of powerful integers one unit apart contains a square.",
+      "statement": "Let $n$ be a positive integer such that both $n$ and $n+1$ are powerful. Must at least one of $n$ and $n+1$ be a perfect square?",
+      "title": "Must a consecutive pair of powerful numbers contain a square?"
+    },
+    "zh": {
+      "contribution": "Lean 命题将 Erdős 第三百六十五题的第一问写成对每个正整数及其后继的全称断言。找到一对相差一、两项均为强幂数且均非完全平方数的整数，即可否证这一断言。",
+      "credit": "Erdős 和 Graham 在一九八〇年的专著中记载了这道佩尔方程问题。Solomon W. Golomb 给出一对两项均非完全平方数的反例。David T. Walker 构造了无穷多对这样的反例。Formal Conjectures 的作者用 Golomb 的数对形式化了否证。",
+      "motivation": "佩尔方程可以产生无穷多对相差一的强幂数，其中一项是完全平方数。原题问每一对相差一的强幂数是否都含有完全平方数。",
+      "statement": "设正整数 $n$ 与 $n+1$ 都是强幂数。这两个数中是否至少有一个是完全平方数？",
+      "title": "相邻强幂数中必有一个完全平方数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-202531-F21C-ConsecutivePowerfulPairsContainASquare",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded even though every prime square divides zero. One is powerful by the empty prime-divisor condition, and its successor two fails the powerful condition. The successor requirement excludes pairs such as 25 and 27 even though those are successive powerful numbers in increasing order.",
+    "correspondence": {
+      "conclusion": "At least one of the two integers is the square of a natural number.",
+      "correspondence": "The two frozen language versions describe the same hypotheses and disjunction. A pair with a square can be written as a Pell solution with sign plus or minus one by taking the squarefree part of the other term. A Pell representation of this form supplies a square.",
+      "definitions": "For a positive integer, every prime divisor has exponent at least two exactly when the square of each prime divisor divides it. This is the condition the book writes with B₂.",
+      "hypotheses": "The smaller natural number is positive. Both it and its successor satisfy the same prime-square divisibility predicate.",
+      "reviewer": "site-review-xNSgjxB_84NI1CrWLBbFNtYRZ7n2CMJ3EIOblmnwPCg",
+      "scope": "The target captures the universal square alternative in the first paragraph of Problem 365. The book also asks about finitely many exceptions and a counting bound. The second paragraph of Problem 365 asks the counting question.",
+      "source_statement": "Erdős Problems 365 asks in its first paragraph whether either of two powerful integers one unit apart must be a square. Erdős and Graham ask the universal Pell alternative after equation (3) on printed page 68, PDF page 64. https://www.erdosproblems.com/365"
+    },
+    "dependencies": "The frozen target imports Mathlib for the natural-number predicates and IsSquare. Positivity and the powerful predicate are written in the target. The upstream negation is a separate declaration.",
+    "domains": "Both members are positive integers. Lean quantifies over natural numbers and imposes positivity on the smaller member. Each factor tested by the powerful predicate must be a natural prime.",
+    "nonvacuity": "The pair 8 and 9 satisfies both powerful hypotheses. The pair 12167 and 12168 also satisfies both hypotheses and has neither member square.",
+    "preparer": "site-publication-45640978f2d9fd3f73d843849898ed355e656452",
+    "reviewer": "site-review-xNSgjxB_84NI1CrWLBbFNtYRZ7n2CMJ3EIOblmnwPCg",
+    "source_sha256": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3",
+    "target_digest": "238f1ef3ae5c5b73306382b4a5cb779915f3e3a72fff31814f227e640c209063"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham, 1980, printed page 68, the universal alternative in the question following equation (3). Erdős Problems, Problem 365, first paragraph.",
+    "path": "README.md",
+    "prior_credit": "Solomon W. Golomb gave the counterexample 12167 and 12168 in 1970. David T. Walker constructed an infinite family in 1976. The Formal Conjectures authors formalized the disproof using Golomb’s pair.",
+    "revision": "45640978f2d9fd3f73d843849898ed355e656452",
+    "sha256": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3"
+  },
+  "source_digest": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3",
+  "sources": {
+    "README.md": {
+      "sha256": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet powerful : ℕ → Prop := fun m => ∀ p : ℕ, p.Prime → p ∣ m → p ^ 2 ∣ m\n∀ n : ℕ, 0 < n → powerful n → powerful (n + 1) →\n  IsSquare n ∨ IsSquare (n + 1)\n)\n",
+    "state": "preparing",
+    "target_digest": "238f1ef3ae5c5b73306382b4a5cb779915f3e3a72fff31814f227e640c209063"
+  },
+  "target_id": "proposition"
+}

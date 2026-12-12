@@ -24,6 +24,30 @@
           "value": "命题将经典佩尔方程的提问写成完全平方数条件，可以用一对明确的相邻强幂数检验反例。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded even though every prime square divides zero. One is powerful by the empty prime-divisor condition, and its successor two fails the powerful condition. The successor requirement excludes pairs such as 25 and 27 even though those are successive powerful numbers in increasing order.",
+        "correspondence": {
+          "conclusion": "At least one of the two integers is the square of a natural number.",
+          "correspondence": "The two frozen language versions describe the same hypotheses and disjunction. A pair with a square can be written as a Pell solution with sign plus or minus one by taking the squarefree part of the other term. A Pell representation of this form supplies a square.",
+          "definitions": "For a positive integer, every prime divisor has exponent at least two exactly when the square of each prime divisor divides it. This is the condition the book writes with B₂.",
+          "hypotheses": "The smaller natural number is positive. Both it and its successor satisfy the same prime-square divisibility predicate.",
+          "reviewer": "site-review-xNSgjxB_84NI1CrWLBbFNtYRZ7n2CMJ3EIOblmnwPCg",
+          "scope": "The target captures the universal square alternative in the first paragraph of Problem 365. The book also asks about finitely many exceptions and a counting bound. The second paragraph of Problem 365 asks the counting question.",
+          "source_statement": "Erdős Problems 365 asks in its first paragraph whether either of two powerful integers one unit apart must be a square. Erdős and Graham ask the universal Pell alternative after equation (3) on printed page 68, PDF page 64. https://www.erdosproblems.com/365"
+        },
+        "dependencies": "The frozen target imports Mathlib for the natural-number predicates and IsSquare. Positivity and the powerful predicate are written in the target. The upstream negation is a separate declaration.",
+        "domains": "Both members are positive integers. Lean quantifies over natural numbers and imposes positivity on the smaller member. Each factor tested by the powerful predicate must be a natural prime.",
+        "evidence": {
+          "audit_sha256": "e55db145c0fde747f1a27bfd248cac0ce1bbdc3094f11a2e5349fc762d448142",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a46917af133987c5882c0c75d98375b586f8ef66dffb3814de105aaddc612b0b"
+        },
+        "nonvacuity": "The pair 8 and 9 satisfies both powerful hypotheses. The pair 12167 and 12168 also satisfies both hypotheses and has neither member square.",
+        "preparer": "site-publication-45640978f2d9fd3f73d843849898ed355e656452",
+        "reviewer": "site-review-xNSgjxB_84NI1CrWLBbFNtYRZ7n2CMJ3EIOblmnwPCg",
+        "source_sha256": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3",
+        "target_digest": "238f1ef3ae5c5b73306382b4a5cb779915f3e3a72fff31814f227e640c209063"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "45640978f2d9fd3f73d843849898ed355e656452",
         "sha256": "0c301f81c761825cbd59d6bb12ff3b0eb5def8d139d69f6a5afa26269fef68a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "238f1ef3ae5c5b73306382b4a5cb779915f3e3a72fff31814f227e640c209063"
     }
   }
